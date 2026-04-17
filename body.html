@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalender Jawa</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 320px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+
+  .jam {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  .tanggal {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+
+  .pasaran {
+    margin-top: 5px;
+    font-size: 16px;
+    color: #ffd700;
+  }
+
+  .footer {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <div class="title">Kalender Jawa</div>
+  <div class="jam" id="jam"></div>
+  <div class="tanggal" id="tanggal"></div>
+  <div class="pasaran" id="pasaran"></div>
+  <div class="footer">Realtime</div>
+</div>
+
+<script>
+function updateJamJawa() {
+  const now = new Date();
+
+  // Jam
+  let jam = now.getHours().toString().padStart(2, '0');
+  let menit = now.getMinutes().toString().padStart(2, '0');
+  let detik = now.getSeconds().toString().padStart(2, '0');
+
+  document.getElementById("jam").innerHTML = `${jam}:${menit}:${detik}`;
+
+  // Hari
+  const hariMasehi = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  let hari = hariMasehi[now.getDay()];
+
+  // Pasaran Jawa
+  const pasaran = ["Legi","Pahing","Pon","Wage","Kliwon"];
+  let tgl = Math.floor(now.getTime() / 86400000);
+  let pasaranHari = pasaran[(tgl + 3) % 5];
+
+  // Tanggal
+  let tanggal = now.getDate();
+  let bulan = now.getMonth() + 1;
+  let tahun = now.getFullYear();
+
+  document.getElementById("tanggal").innerHTML =
+    `${hari}, ${tanggal}/${bulan}/${tahun}`;
+
+  document.getElementById("pasaran").innerHTML =
+    `Pasaran: ${pasaranHari}`;
+}
+
+setInterval(updateJamJawa, 1000);
+</script>
+
+</body>
+</html>
